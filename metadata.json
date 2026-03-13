@@ -1,0 +1,5 @@
+{
+  "name": "Packningskalkylator",
+  "description": "En app för att beräkna och fördela packningsvikter mellan bil, takbox och husvagn.",
+  "requestFramePermissions": []
+}
