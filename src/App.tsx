@@ -116,25 +116,30 @@ function LocationButtons({ currentLocation, onMove }: { currentLocation: Locatio
   ];
 
   return (
-    <div className="flex justify-between gap-2 mt-3 pt-3 border-t border-white/30">
-      {locations.map(loc => {
-        const isActive = currentLocation === loc.id;
-        return (
-          <button
-            key={loc.id}
-            onClick={() => !isActive && onMove(loc.id)}
-            disabled={isActive}
-            className={`flex-1 aspect-square rounded-lg flex items-center justify-center transition-all ${
-              isActive 
-                ? `${loc.activeColor} shadow-sm cursor-default` 
-                : 'bg-white/40 text-slate-400 hover:bg-white/60 hover:text-slate-600 border border-white/50'
-            }`}
-            title={isActive ? `Finns i ${loc.title}` : `Flytta till ${loc.title}`}
-          >
-            <loc.icon className="w-5 h-5" />
-          </button>
-        );
-      })}
+    <div className="flex items-center gap-3 mt-2">
+      <div className="bg-white/30 rounded-lg p-2 border border-white/40">
+        <div className="text-[10px] text-slate-500 font-medium mb-1 px-1 uppercase tracking-wider">Flytta</div>
+        <div className="flex gap-1">
+          {locations.map(loc => {
+            const isActive = currentLocation === loc.id;
+            return (
+              <button
+                key={loc.id}
+                onClick={() => !isActive && onMove(loc.id)}
+                disabled={isActive}
+                className={`w-8 h-8 rounded-md flex items-center justify-center transition-all ${
+                  isActive 
+                    ? `${loc.activeColor} shadow-sm cursor-default` 
+                    : 'bg-white/40 text-slate-400 hover:bg-white/60 hover:text-slate-600 border border-white/50'
+                }`}
+                title={isActive ? `Finns i ${loc.title}` : `Flytta till ${loc.title}`}
+              >
+                <loc.icon className="w-4 h-4" />
+              </button>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }
@@ -146,25 +151,30 @@ function PassengerLocationButtons({ currentLocation, onMove }: { currentLocation
   ];
 
   return (
-    <div className="flex justify-between gap-2 mt-2 pt-2 border-t border-white/30">
-      {locations.map(loc => {
-        const isActive = currentLocation === loc.id;
-        return (
-          <button
-            key={loc.id}
-            onClick={() => !isActive && onMove(loc.id)}
-            disabled={isActive}
-            className={`flex-1 py-1.5 rounded-lg flex items-center justify-center transition-all ${
-              isActive 
-                ? `${loc.activeColor} shadow-sm cursor-default` 
-                : 'bg-white/40 text-slate-400 hover:bg-white/60 hover:text-slate-600 border border-white/50'
-            }`}
-            title={isActive ? `Finns i ${loc.title}` : `Flytta till ${loc.title}`}
-          >
-            <loc.icon className="w-5 h-5" />
-          </button>
-        );
-      })}
+    <div className="flex items-center gap-3 mt-2">
+      <div className="bg-white/30 rounded-lg p-2 border border-white/40">
+        <div className="text-[10px] text-slate-500 font-medium mb-1 px-1 uppercase tracking-wider">Flytta</div>
+        <div className="flex gap-1">
+          {locations.map(loc => {
+            const isActive = currentLocation === loc.id;
+            return (
+              <button
+                key={loc.id}
+                onClick={() => !isActive && onMove(loc.id)}
+                disabled={isActive}
+                className={`w-8 h-8 rounded-md flex items-center justify-center transition-all ${
+                  isActive 
+                    ? `${loc.activeColor} shadow-sm cursor-default` 
+                    : 'bg-white/40 text-slate-400 hover:bg-white/60 hover:text-slate-600 border border-white/50'
+                }`}
+                title={isActive ? `Finns i ${loc.title}` : `Flytta till ${loc.title}`}
+              >
+                <loc.icon className="w-4 h-4" />
+              </button>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }
@@ -175,6 +185,19 @@ export default function App() {
   const [newItemWeight, setNewItemWeight] = useState('');
   const [showSettings, setShowSettings] = useState(false);
   const [showPassengers, setShowPassengers] = useState(false);
+  const [collapsedLocations, setCollapsedLocations] = useState<Record<Location, boolean>>({
+    car: false,
+    roofbox: false,
+    caravan: false,
+    home: false
+  });
+
+  const toggleLocationCollapse = (location: Location) => {
+    setCollapsedLocations(prev => ({
+      ...prev,
+      [location]: !prev[location]
+    }));
+  };
 
   useEffect(() => {
     fetch('/api/data')
@@ -555,7 +578,7 @@ export default function App() {
         </section>
 
         {/* Locations Grid */}
-        <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+        <section className="space-y-6">
           
           {/* Car Column */}
           <div className={glassCard}>
@@ -564,9 +587,20 @@ export default function App() {
                 <h3 className="font-semibold flex items-center gap-2 text-blue-900" title="Packning inuti bilen">
                   <Car className="w-5 h-5 text-blue-600" /> Bil
                 </h3>
-                <span className={`text-sm font-bold px-2 py-1 rounded-lg border ${carOverweight ? 'bg-red-100/80 text-red-700 border-red-200' : 'bg-white/60 text-blue-800 border-white/50'}`} title="Aktuell vikt / Max tillåten vikt">
-                  {carCurrentWeight} / {data.car.grossWeight} kg
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className={`text-sm font-bold px-2 py-1 rounded-lg border ${carOverweight ? 'bg-red-100/80 text-red-700 border-red-200' : 'bg-white/60 text-blue-800 border-white/50'}`} title="Aktuell vikt / Max tillåten vikt">
+                    {carCurrentWeight} / {data.car.grossWeight} kg
+                  </span>
+                  <button 
+                    onClick={() => toggleLocationCollapse('car')}
+                    className="p-1.5 text-slate-500 hover:text-slate-700 hover:bg-white/50 rounded-lg transition-colors"
+                    title={collapsedLocations['car'] ? 'Expandera' : 'Kollapsa'}
+                  >
+                    <svg className={`w-4 h-4 transition-transform ${collapsedLocations['car'] ? '' : 'rotate-180'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                </div>
               </div>
               {carOverweight && (
                 <p className="text-xs text-red-600 flex items-center gap-1 mt-2 font-medium" title="Varning: Bilen är för tung!">
@@ -580,47 +614,59 @@ export default function App() {
                 { weight: roofboxItemsWeight, pct: roofboxPct, color: carOverweight ? 'bg-red-400' : 'bg-sky-400', label: 'Takbox' }
               ]} />
             </div>
-            <div className="p-4 flex-1 overflow-y-auto bg-white/20 min-h-[300px]">
-              {/* Passengers List in Car */}
-              {passengers.filter(p => p.location !== 'home').length > 0 && (
-                <div className="mb-4">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2 px-1">Passagerare</h4>
-                  <ul className="space-y-2">
-                    {passengers.filter(p => p.location !== 'home').map(p => (
-                      <li key={p.id} className={`${glassPlate} flex flex-col gap-1 py-2 px-3`}>
-                        <div className="flex items-center justify-between gap-2 mb-1">
-                          <div className="overflow-hidden">
-                            <p className="font-medium text-sm text-slate-700 truncate" title={p.name}>{p.name}</p>
-                            <p className="text-xs text-slate-500">{p.weight} kg {p.isDriver && '(75kg ingår i tj.vikt)'}</p>
-                          </div>
-                        </div>
-                        <PassengerLocationButtons currentLocation={p.location || 'car'} onMove={(loc) => handleUpdatePassenger(p.id, 'location', loc)} />
-                      </li>
-                    ))}
-                  </ul>
+            <div className={`p-4 flex-1 bg-white/20 ${collapsedLocations['car'] ? 'py-3' : 'overflow-y-auto min-h-[300px]'}`}>
+              {collapsedLocations['car'] ? (
+                <div className="text-center py-2">
+                  <p className="text-sm text-slate-500 font-medium">
+                    {passengers.filter(p => p.location !== 'home').length} passagerare, {data.items.filter(i => i.location === 'car').length} föremål
+                  </p>
                 </div>
-              )}
-
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2 px-1">Packning</h4>
-              {data.items.filter(i => i.location === 'car').length === 0 ? (
-                <p className="text-sm text-slate-400 text-center py-4 italic">Ingen packning i bilen</p>
               ) : (
-                <ul className="space-y-2">
-                  {data.items.filter(i => i.location === 'car').map(item => (
-                    <li key={item.id} className={`${glassPlate} group relative`}>
-                      <div className="flex items-center justify-between gap-2 mb-2">
-                        <div className="overflow-hidden">
-                          <p className="font-medium text-sm text-slate-700 truncate" title={item.name}>{item.name}</p>
-                          <p className="text-xs text-slate-500 font-medium">{item.weight} kg</p>
-                        </div>
-                        <button onClick={() => handleDeleteItem(item.id)} className="p-1.5 text-red-400 hover:text-red-600 hover:bg-red-50/50 rounded-lg transition-colors" title="Ta bort föremål">
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                      <LocationButtons currentLocation={item.location} onMove={(loc) => handleMoveItem(item.id, loc)} />
-                    </li>
-                  ))}
-                </ul>
+                <>
+                  {/* Passengers List in Car */}
+                  {passengers.filter(p => p.location !== 'home').length > 0 && (
+                    <div className="mb-4">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2 px-1">Passagerare</h4>
+                      <ul className="space-y-2">
+                        {passengers.filter(p => p.location !== 'home').map(p => (
+                          <li key={p.id} className={`${glassPlate} flex flex-col gap-1 py-2 px-3`}>
+                            <div className="flex items-center justify-between gap-2 mb-1">
+                              <div className="overflow-hidden">
+                                <p className="font-medium text-sm text-slate-700 truncate" title={p.name}>{p.name}</p>
+                                <p className="text-xs text-slate-500">{p.weight} kg {p.isDriver && '(75kg ingår i tj.vikt)'}</p>
+                              </div>
+                            </div>
+                            <PassengerLocationButtons currentLocation={p.location || 'car'} onMove={(loc) => handleUpdatePassenger(p.id, 'location', loc)} />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2 px-1">Packning</h4>
+                  {data.items.filter(i => i.location === 'car').length === 0 ? (
+                    <p className="text-sm text-slate-400 text-center py-4 italic">Ingen packning i bilen</p>
+                  ) : (
+                    <ul className="space-y-2">
+                      {data.items.filter(i => i.location === 'car').map(item => (
+                        <li key={item.id} className={`${glassPlate} group relative`}>
+                          <div className="flex items-center justify-between gap-2 mb-2">
+                            <div className="overflow-hidden">
+                              <p className="font-medium text-sm text-slate-700 truncate" title={item.name}>{item.name}</p>
+                              <p className="text-xs text-slate-500 font-medium">{item.weight} kg</p>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <LocationButtons currentLocation={item.location} onMove={(loc) => handleMoveItem(item.id, loc)} />
+                              <button onClick={() => handleDeleteItem(item.id)} className="p-1.5 text-red-400 hover:text-red-600 hover:bg-red-50/50 rounded-lg transition-colors" title="Ta bort föremål">
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </>
               )}
             </div>
           </div>
@@ -632,9 +678,20 @@ export default function App() {
                 <h3 className="font-semibold flex items-center gap-2 text-sky-900" title="Packning i takboxen">
                   <Box className="w-5 h-5 text-sky-600" /> Takbox
                 </h3>
-                <span className={`text-sm font-bold px-2 py-1 rounded-lg border ${roofboxOverweight ? 'bg-red-100/80 text-red-700 border-red-200' : 'bg-white/60 text-sky-800 border-white/50'}`} title="Aktuell vikt / Max tillåten taklast">
-                  {roofboxItemsWeight} / {data.car.maxRoofLoad} kg
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className={`text-sm font-bold px-2 py-1 rounded-lg border ${roofboxOverweight ? 'bg-red-100/80 text-red-700 border-red-200' : 'bg-white/60 text-sky-800 border-white/50'}`} title="Aktuell vikt / Max tillåten taklast">
+                    {roofboxItemsWeight} / {data.car.maxRoofLoad} kg
+                  </span>
+                  <button 
+                    onClick={() => toggleLocationCollapse('roofbox')}
+                    className="p-1.5 text-slate-500 hover:text-slate-700 hover:bg-white/50 rounded-lg transition-colors"
+                    title={collapsedLocations['roofbox'] ? 'Expandera' : 'Kollapsa'}
+                  >
+                    <svg className={`w-4 h-4 transition-transform ${collapsedLocations['roofbox'] ? '' : 'rotate-180'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                </div>
               </div>
               {roofboxOverweight && (
                 <p className="text-xs text-red-600 flex items-center gap-1 mt-2 font-medium" title="Varning: Takboxen är för tung!">
@@ -645,26 +702,38 @@ export default function App() {
                 { weight: roofboxItemsWeight, pct: Math.min(100, (roofboxItemsWeight / (data.car.maxRoofLoad || 1)) * 100), color: roofboxOverweight ? 'bg-red-500' : 'bg-sky-500', label: 'Packning' }
               ]} />
             </div>
-            <div className="p-4 flex-1 overflow-y-auto bg-white/20 min-h-[300px]">
-              {data.items.filter(i => i.location === 'roofbox').length === 0 ? (
-                <p className="text-sm text-slate-400 text-center py-4 italic mt-8">Ingen packning i takboxen</p>
+            <div className={`p-4 flex-1 bg-white/20 ${collapsedLocations['roofbox'] ? 'py-3' : 'overflow-y-auto min-h-[300px]'}`}>
+              {collapsedLocations['roofbox'] ? (
+                <div className="text-center py-2">
+                  <p className="text-sm text-slate-500 font-medium">
+                    {data.items.filter(i => i.location === 'roofbox').length} föremål
+                  </p>
+                </div>
               ) : (
-                <ul className="space-y-2">
-                  {data.items.filter(i => i.location === 'roofbox').map(item => (
+                <>
+                  {data.items.filter(i => i.location === 'roofbox').length === 0 ? (
+                    <p className="text-sm text-slate-400 text-center py-4 italic mt-8">Ingen packning i takboxen</p>
+                  ) : (
+                    <ul className="space-y-2">
+                      {data.items.filter(i => i.location === 'roofbox').map(item => (
                     <li key={item.id} className={`${glassPlate} group relative`}>
                       <div className="flex items-center justify-between gap-2 mb-2">
                         <div className="overflow-hidden">
                           <p className="font-medium text-sm text-slate-700 truncate" title={item.name}>{item.name}</p>
                           <p className="text-xs text-slate-500 font-medium">{item.weight} kg</p>
                         </div>
-                        <button onClick={() => handleDeleteItem(item.id)} className="p-1.5 text-red-400 hover:text-red-600 hover:bg-red-50/50 rounded-lg transition-colors" title="Ta bort föremål">
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                        <div className="flex items-center gap-2">
+                          <LocationButtons currentLocation={item.location} onMove={(loc) => handleMoveItem(item.id, loc)} />
+                          <button onClick={() => handleDeleteItem(item.id)} className="p-1.5 text-red-400 hover:text-red-600 hover:bg-red-50/50 rounded-lg transition-colors" title="Ta bort föremål">
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
                       </div>
-                      <LocationButtons currentLocation={item.location} onMove={(loc) => handleMoveItem(item.id, loc)} />
                     </li>
-                  ))}
-                </ul>
+                      ))}
+                    </ul>
+                  )}
+                </>
               )}
             </div>
           </div>
@@ -676,9 +745,20 @@ export default function App() {
                 <h3 className="font-semibold flex items-center gap-2 text-emerald-900" title="Packning i husvagnen">
                   <Caravan className="w-5 h-5 text-emerald-600" /> Husvagn
                 </h3>
-                <span className={`text-sm font-bold px-2 py-1 rounded-lg border ${caravanOverweight || towingOverweight ? 'bg-red-100/80 text-red-700 border-red-200' : 'bg-white/60 text-emerald-800 border-white/50'}`} title="Aktuell vikt / Max tillåten vikt">
-                  {caravanCurrentWeight} / {data.caravan.grossWeight || 0} kg
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className={`text-sm font-bold px-2 py-1 rounded-lg border ${caravanOverweight || towingOverweight ? 'bg-red-100/80 text-red-700 border-red-200' : 'bg-white/60 text-emerald-800 border-white/50'}`} title="Aktuell vikt / Max tillåten vikt">
+                    {caravanCurrentWeight} / {data.caravan.grossWeight || 0} kg
+                  </span>
+                  <button 
+                    onClick={() => toggleLocationCollapse('caravan')}
+                    className="p-1.5 text-slate-500 hover:text-slate-700 hover:bg-white/50 rounded-lg transition-colors"
+                    title={collapsedLocations['caravan'] ? 'Expandera' : 'Kollapsa'}
+                  >
+                    <svg className={`w-4 h-4 transition-transform ${collapsedLocations['caravan'] ? '' : 'rotate-180'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                </div>
               </div>
               {caravanOverweight && (
                 <p className="text-xs text-red-600 flex items-center gap-1 mt-2 font-medium" title="Varning: Husvagnen är för tung!">
@@ -695,26 +775,38 @@ export default function App() {
                 { weight: caravanItemsWeight, pct: caravanAddedPct, color: caravanOverweight || towingOverweight ? 'bg-red-500' : 'bg-emerald-500', label: 'Lastvikt' }
               ]} />
             </div>
-            <div className="p-4 flex-1 overflow-y-auto bg-white/20 min-h-[300px]">
-              {data.items.filter(i => i.location === 'caravan').length === 0 ? (
-                <p className="text-sm text-slate-400 text-center py-4 italic mt-8">Ingen packning i husvagnen</p>
+            <div className={`p-4 flex-1 bg-white/20 ${collapsedLocations['caravan'] ? 'py-3' : 'overflow-y-auto min-h-[300px]'}`}>
+              {collapsedLocations['caravan'] ? (
+                <div className="text-center py-2">
+                  <p className="text-sm text-slate-500 font-medium">
+                    {data.items.filter(i => i.location === 'caravan').length} föremål
+                  </p>
+                </div>
               ) : (
-                <ul className="space-y-2">
-                  {data.items.filter(i => i.location === 'caravan').map(item => (
+                <>
+                  {data.items.filter(i => i.location === 'caravan').length === 0 ? (
+                    <p className="text-sm text-slate-400 text-center py-4 italic mt-8">Ingen packning i husvagnen</p>
+                  ) : (
+                    <ul className="space-y-2">
+                      {data.items.filter(i => i.location === 'caravan').map(item => (
                     <li key={item.id} className={`${glassPlate} group relative`}>
                       <div className="flex items-center justify-between gap-2 mb-2">
                         <div className="overflow-hidden">
                           <p className="font-medium text-sm text-slate-700 truncate" title={item.name}>{item.name}</p>
                           <p className="text-xs text-slate-500 font-medium">{item.weight} kg</p>
                         </div>
-                        <button onClick={() => handleDeleteItem(item.id)} className="p-1.5 text-red-400 hover:text-red-600 hover:bg-red-50/50 rounded-lg transition-colors" title="Ta bort föremål">
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                        <div className="flex items-center gap-2">
+                          <LocationButtons currentLocation={item.location} onMove={(loc) => handleMoveItem(item.id, loc)} />
+                          <button onClick={() => handleDeleteItem(item.id)} className="p-1.5 text-red-400 hover:text-red-600 hover:bg-red-50/50 rounded-lg transition-colors" title="Ta bort föremål">
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
                       </div>
-                      <LocationButtons currentLocation={item.location} onMove={(loc) => handleMoveItem(item.id, loc)} />
                     </li>
-                  ))}
-                </ul>
+                      ))}
+                    </ul>
+                  )}
+                </>
               )}
             </div>
           </div>
@@ -726,51 +818,71 @@ export default function App() {
                 <h3 className="font-semibold flex items-center gap-2 text-slate-700" title="Kvar hemma">
                   <Home className="w-5 h-5 text-slate-500" /> Hemma
                 </h3>
+                <button 
+                  onClick={() => toggleLocationCollapse('home')}
+                  className="p-1.5 text-slate-500 hover:text-slate-700 hover:bg-white/50 rounded-lg transition-colors"
+                  title={collapsedLocations['home'] ? 'Expandera' : 'Kollapsa'}
+                >
+                  <svg className={`w-4 h-4 transition-transform ${collapsedLocations['home'] ? '' : 'rotate-180'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
               </div>
               <p className="text-xs text-slate-500 mt-1">Räknas inte med i tågvikten</p>
             </div>
-            <div className="p-4 flex-1 overflow-y-auto bg-white/20 min-h-[300px]">
-              
-              {/* Passengers at Home */}
-              {passengers.filter(p => p.location === 'home').length > 0 && (
-                <div className="mb-4">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2 px-1">Passagerare</h4>
-                  <ul className="space-y-2">
-                    {passengers.filter(p => p.location === 'home').map(p => (
-                      <li key={p.id} className={`${glassPlate} flex flex-col gap-1 py-2 px-3`}>
-                        <div className="flex items-center justify-between gap-2 mb-1">
-                          <div className="overflow-hidden">
-                            <p className="font-medium text-sm text-slate-700 truncate" title={p.name}>{p.name}</p>
-                            <p className="text-xs text-slate-500">{p.weight} kg {p.isDriver && '(Förare)'}</p>
-                          </div>
-                        </div>
-                        <PassengerLocationButtons currentLocation={p.location || 'car'} onMove={(loc) => handleUpdatePassenger(p.id, 'location', loc)} />
-                      </li>
-                    ))}
-                  </ul>
+            <div className={`p-4 flex-1 bg-white/20 ${collapsedLocations['home'] ? 'py-3' : 'overflow-y-auto min-h-[300px]'}`}>
+              {collapsedLocations['home'] ? (
+                <div className="text-center py-2">
+                  <p className="text-sm text-slate-500 font-medium">
+                    {passengers.filter(p => p.location === 'home').length} passagerare, {data.items.filter(i => i.location === 'home').length} föremål
+                  </p>
                 </div>
-              )}
-
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2 px-1">Packning</h4>
-              {data.items.filter(i => i.location === 'home').length === 0 ? (
-                <p className="text-sm text-slate-400 text-center py-4 italic mt-8">Inget kvar hemma</p>
               ) : (
-                <ul className="space-y-2">
-                  {data.items.filter(i => i.location === 'home').map(item => (
+                <>
+                  {/* Passengers at Home */}
+                  {passengers.filter(p => p.location === 'home').length > 0 && (
+                    <div className="mb-4">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2 px-1">Passagerare</h4>
+                      <ul className="space-y-2">
+                        {passengers.filter(p => p.location === 'home').map(p => (
+                          <li key={p.id} className={`${glassPlate} flex flex-col gap-1 py-2 px-3`}>
+                            <div className="flex items-center justify-between gap-2 mb-1">
+                              <div className="overflow-hidden">
+                                <p className="font-medium text-sm text-slate-700 truncate" title={p.name}>{p.name}</p>
+                                <p className="text-xs text-slate-500">{p.weight} kg {p.isDriver && '(Förare)'}</p>
+                              </div>
+                            </div>
+                            <PassengerLocationButtons currentLocation={p.location || 'car'} onMove={(loc) => handleUpdatePassenger(p.id, 'location', loc)} />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2 px-1">Packning</h4>
+                  {data.items.filter(i => i.location === 'home').length === 0 ? (
+                    <p className="text-sm text-slate-400 text-center py-4 italic mt-8">Inget kvar hemma</p>
+                  ) : (
+                    <ul className="space-y-2">
+                      {data.items.filter(i => i.location === 'home').map(item => (
                     <li key={item.id} className={`${glassPlate} group relative`}>
                       <div className="flex items-center justify-between gap-2 mb-2">
                         <div className="overflow-hidden">
                           <p className="font-medium text-sm text-slate-700 truncate" title={item.name}>{item.name}</p>
                           <p className="text-xs text-slate-500 font-medium">{item.weight} kg</p>
                         </div>
-                        <button onClick={() => handleDeleteItem(item.id)} className="p-1.5 text-red-400 hover:text-red-600 hover:bg-red-50/50 rounded-lg transition-colors" title="Ta bort föremål">
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                        <div className="flex items-center gap-2">
+                          <LocationButtons currentLocation={item.location} onMove={(loc) => handleMoveItem(item.id, loc)} />
+                          <button onClick={() => handleDeleteItem(item.id)} className="p-1.5 text-red-400 hover:text-red-600 hover:bg-red-50/50 rounded-lg transition-colors" title="Ta bort föremål">
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
                       </div>
-                      <LocationButtons currentLocation={item.location} onMove={(loc) => handleMoveItem(item.id, loc)} />
                     </li>
-                  ))}
-                </ul>
+                      ))}
+                    </ul>
+                  )}
+                </>
               )}
             </div>
           </div>

@@ -1,0 +1,107 @@
+{
+  "car": {
+    "curbWeight": 1667,
+    "grossWeight": 2230,
+    "maxTowing": 2000,
+    "maxRoofLoad": 100
+  },
+  "caravan": {
+    "curbWeight": 1465,
+    "grossWeight": 1700
+  },
+  "items": [
+    {
+      "id": "1773992375264",
+      "name": "Kläder och skor (2 vuxna + 2 barn, 4 årstider men minimalistiskt)",
+      "weight": 35,
+      "location": "caravan"
+    },
+    {
+      "id": "1773992406330",
+      "name": "Sängkläder, kuddar, täcken, handdukar",
+      "weight": 30,
+      "location": "caravan"
+    },
+    {
+      "id": "1773992424290",
+      "name": "Köksutrustning (tallrikar, bestick, kastruller, glas, skärbrädor m.m.)",
+      "weight": 20,
+      "location": "caravan"
+    },
+    {
+      "id": "1773992431148",
+      "name": "Matförråd och torrvaror (1–2 veckors lager: pasta, konserver, kryddor)",
+      "weight": 20,
+      "location": "caravan"
+    },
+    {
+      "id": "1773992442461",
+      "name": "Hygien/toalettartiklar + städmedel (schampo, tvål, tandborstar, tvättmedel)",
+      "weight": 15,
+      "location": "caravan"
+    },
+    {
+      "id": "1773992469311",
+      "name": "Leksaker, böcker, barnprylar (mjukisdjur, pussel, lekmattor för 2–3 åringar)",
+      "weight": 20,
+      "location": "caravan"
+    },
+    {
+      "id": "1773992476032",
+      "name": "Elektronik (laptop, surfplattor, laddare, liten TV/antenner)",
+      "weight": 12,
+      "location": "caravan"
+    },
+    {
+      "id": "1773992489663",
+      "name": "Utomhusutrustning (2 campingstolar, bord, grill, markismatta)",
+      "weight": 35,
+      "location": "caravan"
+    },
+    {
+      "id": "1773992508070",
+      "name": "Extra gasol + säkerhetsutrustning (brandsläckare, brandfilt, verktyg)",
+      "weight": 15,
+      "location": "caravan"
+    },
+    {
+      "id": "1773992512277",
+      "name": "Diverse (korgar, lampor, nivåklossar, kablar, första hjälpen)",
+      "weight": 15,
+      "location": "caravan"
+    }
+  ],
+  "passengers": [
+    {
+      "id": "driver",
+      "name": "Förare",
+      "weight": 100,
+      "isDriver": true,
+      "location": "car"
+    },
+    {
+      "id": "1773992314901",
+      "name": "Triona",
+      "weight": 65,
+      "location": "car"
+    },
+    {
+      "id": "1773992324272",
+      "name": "Angelina",
+      "weight": 20,
+      "location": "car"
+    },
+    {
+      "id": "1773992331739",
+      "name": "Emma",
+      "weight": 15,
+      "location": "car"
+    },
+    {
+      "id": "1773992337837",
+      "name": "Bästis",
+      "weight": 3,
+      "location": "car"
+    }
+  ]
+}
